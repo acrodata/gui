@@ -7,6 +7,7 @@
 
   .mat-button-toggle-group {
     flex-wrap: wrap;
+    width: 100%;
     border-width: 0;
 
     &.mat-button-toggle-group-appearance-standard {
@@ -31,6 +32,8 @@
 
   .mat-button-toggle-button {
     display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   &.mat-button-toggle-checked img {
