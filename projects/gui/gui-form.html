@@ -1,11 +1,11 @@
-<form [formGroup]="form">
+<div [formGroup]="form">
   @for (item of formFields; track item) {
     <div>
       <ng-template [ngTemplateOutlet]="controlType"
         [ngTemplateOutletContext]="{$implicit: item, formGroup: form}" />
     </div>
   }
-</form>
+</div>
 
 <ng-template #controlType let-item let-parent="parent" let-form="formGroup">
   @if (item.show) {
