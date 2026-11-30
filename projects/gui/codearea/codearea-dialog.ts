@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Extension } from '@codemirror/state';
+import { Subject } from 'rxjs';
 import { GuiIconsRegistry } from '../gui-icons';
 import { GuiIconButtonWrapper } from '../icon-button-wrapper/icon-button-wrapper';
 import { GuiCodeareaConfig } from './codearea-config';
@@ -55,6 +56,8 @@ export class GuiCodeareaDialog {
   private destroyRef = inject(DestroyRef);
   private codeareaCfg = inject(GuiCodeareaConfig);
 
+  readonly saved = new Subject<string>();
+
   get languages() {
     return this.codeareaCfg.languages;
   }
@@ -85,7 +88,7 @@ export class GuiCodeareaDialog {
   }
 
   save() {
-    this.dialogRef.close(this.data.value);
+    this.saved.next(this.data.value);
   }
 
   close() {

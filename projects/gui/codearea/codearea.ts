@@ -17,6 +17,7 @@ import { MatIconButton } from '@angular/material/button';
 import { MatHint } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { Extension } from '@codemirror/state';
+import { takeUntil } from 'rxjs';
 import { GuiFieldLabel } from '../field-label/field-label';
 import { GuiIconsRegistry } from '../gui-icons';
 import { GuiIconButtonWrapper } from '../icon-button-wrapper/icon-button-wrapper';
@@ -170,13 +171,15 @@ export class GuiCodearea implements ControlValueAccessor {
       }
     );
 
-    dialogRef.closed.subscribe(newValue => {
-      if (newValue) {
+    dialogRef.componentInstance?.saved
+      .pipe(takeUntil(dialogRef.closed), takeUntilDestroyed(this.destroyRef))
+      .subscribe(newValue => {
         this.value = newValue;
         this.cdr.detectChanges();
         this.onValueChange();
-      }
-    });
+      });
+
+    dialogRef.closed.subscribe(() => {});
   }
 
   toggleLineWrapping() {
