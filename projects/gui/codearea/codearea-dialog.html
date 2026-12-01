@@ -8,13 +8,40 @@
 
   <span class="gui-codearea-dialog-spacer"></span>
 
-  <button mat-stroked-button type="button" (click)="close()">Close</button>
-  <button mat-flat-button type="button" (click)="save()">Save</button>
+  <button
+    class="gui-codearea-dialog-btn-close"
+    matButton="outlined"
+    type="button"
+    (click)="close()"
+  >
+    {{ isValueDirty ? 'Discard & Close' : 'Close' }}
+  </button>
+  <!-- Split into two static buttons to avoid the paint flash caused by dynamic [matButton] binding. -->
+  @if (isValueDirty) {
+    <button
+      class="gui-codearea-dialog-btn-unsaved"
+      matButton="filled"
+      type="button"
+      (click)="save()"
+    >
+      Save
+    </button>
+  } @else {
+    <button
+      class="class.gui-codearea-dialog-btn-saved"
+      matButton="outlined"
+      type="button"
+      (click)="save()"
+    >
+      Save
+    </button>
+  }
 </div>
 
 <div class="gui-codearea-dialog-content">
   <code-editor
     [(ngModel)]="data.value"
+    (ngModelChange)="onValueChange()"
     [disabled]="data.disabled || false"
     [readonly]="data.readonly || false"
     [language]="data.language || ''"

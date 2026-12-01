@@ -74,6 +74,8 @@ export class GuiCodeareaDialog {
 
   lineWrapping = false;
 
+  isValueDirty = false;
+
   constructor() {
     const iconsRegistry = inject(GuiIconsRegistry);
     iconsRegistry.add('wrap');
@@ -87,8 +89,13 @@ export class GuiCodeareaDialog {
     this.lineWrapping = !this.lineWrapping;
   }
 
+  onValueChange() {
+    this.isValueDirty = true;
+  }
+
   save() {
     this.saved.next(this.data.value);
+    this.isValueDirty = false;
   }
 
   close() {
