@@ -126,24 +126,24 @@
               <!-- Show operation buttons when panel opened -->
               @if (item.expanded) {
                 <gui-icon-button-wrapper>
-                  <button mat-icon-button type="button" [color]="item.mode!=='list'?'primary':''"
+                  <button matIconButton type="button" [color]="item.mode!=='list'?'primary':''"
                     (click)="changeTabsMode($event, item, 'normal')">
                     <mat-icon svgIcon="horizontal" />
                   </button>
-                  <button mat-icon-button type="button" [color]="item.mode==='list'?'primary':''"
+                  <button matIconButton type="button" [color]="item.mode==='list'?'primary':''"
                     (click)="changeTabsMode($event, item, 'list')">
                     <mat-icon svgIcon="vertical" />
                   </button>
                   @if (item.template && (item.addable || item.addable===undefined)) {
-                    <button mat-icon-button type="button" [disabled]="item.disabled"
+                    <button matIconButton type="button" [disabled]="item.disabled"
                       (click)="addTab($event, form.get(item.key), item, true)">
                       <mat-icon svgIcon="copy" />
                     </button>
-                    <button mat-icon-button type="button" [disabled]="item.disabled"
+                    <button matIconButton type="button" [disabled]="item.disabled"
                       (click)="addTab($event, form.get(item.key), item)">
                       <mat-icon svgIcon="add" />
                     </button>
-                    <button mat-icon-button type="button" [disabled]="item.disabled"
+                    <button matIconButton type="button" [disabled]="item.disabled"
                       (click)="removeTab($event, form.get(item.key), item)">
                       <mat-icon svgIcon="delete" />
                     </button>
@@ -194,15 +194,15 @@
                           (click)="item.selectedIndex=i">{{tab.name | ejs:{i} }}</button>
                         @if (item.template && (item.addable || item.addable===undefined)) {
                           <gui-icon-button-wrapper>
-                            <button mat-icon-button type="button" [disabled]="item.disabled"
+                            <button matIconButton type="button" [disabled]="item.disabled"
                               (click)="addTab($event, form.get(item.key), item, true, i)">
                               <mat-icon svgIcon="copy" />
                             </button>
-                            <button mat-icon-button type="button" [disabled]="item.disabled"
+                            <button matIconButton type="button" [disabled]="item.disabled"
                               (click)="addTab($event, form.get(item.key), item, false, i)">
                               <mat-icon svgIcon="add" />
                             </button>
-                            <button mat-icon-button type="button" [disabled]="item.disabled"
+                            <button matIconButton type="button" [disabled]="item.disabled"
                               (click)="removeTab($event, form.get(item.key), item, i)">
                               <mat-icon svgIcon="delete" />
                             </button>
