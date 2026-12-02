@@ -57,13 +57,16 @@ export class GuiEjsPipe implements PipeTransform {
   selector: '[flex]',
 })
 export class GuiFlexDirective implements OnInit {
-  private el = inject(ElementRef);
+  private el = inject<ElementRef<HTMLElement>>(ElementRef);
 
   @Input() flex: number | undefined = 100;
 
   ngOnInit(): void {
-    this.el.nativeElement.style.flex = `1 1 ${this.flex}%`;
-    this.el.nativeElement.style.maxWidth = `${this.flex}%`;
+    if (this.flex != null) {
+      this.el.nativeElement.style.flex = `1 1 ${this.flex}%`;
+      this.el.nativeElement.style.maxWidth = `${this.flex}%`;
+      this.el.nativeElement.setAttribute('data-flex', `${this.flex}`);
+    }
   }
 }
 

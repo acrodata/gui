@@ -7,8 +7,11 @@
 
   .mat-button-toggle-group {
     flex-wrap: wrap;
-    width: 100%;
     border-width: 0;
+
+    &:has([data-flex]) {
+      width: 100%;
+    }
 
     &.mat-button-toggle-group-appearance-standard {
       .mat-button-toggle-appearance-standard + .mat-button-toggle-appearance-standard {
