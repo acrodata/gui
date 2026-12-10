@@ -9,6 +9,7 @@ JSON powered GUI for configurable panels.
 
 #### Quick links
 
+[Acrodata](https://acrodata.cloud/) |
 [Documentation](https://acrodata.github.io/gui/) |
 [Playground](https://acrodata.github.io/gui/playground)
 

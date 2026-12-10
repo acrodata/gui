@@ -32,10 +32,17 @@ header {
   z-index: 100;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   padding: 12px 0;
   border-bottom: 1px solid var(--border-color);
   background-color: var(--bg-translucent-color);
   backdrop-filter: blur(6px);
+
+  a[matButton] {
+    margin: 0 8px;
+    text-decoration: none;
+    cursor: pointer;
+  }
 }
 
 footer {
