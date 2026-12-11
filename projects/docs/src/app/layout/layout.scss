@@ -37,12 +37,6 @@ header {
   border-bottom: 1px solid var(--border-color);
   background-color: var(--bg-translucent-color);
   backdrop-filter: blur(6px);
-
-  a[matButton] {
-    margin: 0 8px;
-    text-decoration: none;
-    cursor: pointer;
-  }
 }
 
 footer {
@@ -71,7 +65,7 @@ footer {
   }
 }
 
-.menu > li + li {
+.menu>li+li {
   margin-top: 24px;
 }
 
@@ -109,6 +103,12 @@ footer {
 
 .spacer {
   flex-grow: 1;
+}
+
+.acrodata-link {
+  margin: 0 8px;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 @media (width <=960px) {
@@ -155,6 +155,12 @@ footer {
 
   .brand {
     padding: 0 8px;
+  }
+
+  .acrodata-link {
+    order: 1;
+    width: 100%;
+    margin-top: 8px;
   }
 }
 
